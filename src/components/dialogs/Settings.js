@@ -527,8 +527,8 @@ module.exports = kind({
         }
 
         // Non-empty value: an option with an empty value is matched by its content instead
-        select.createComponent({kind: i18nOption, value: '0', content: 'Use Language Default', selected: !selected && !useBible});
         select.createComponent({kind: i18nOption, value: '_bible', content: 'Use Bible Default', selected: useBible});
+        select.createComponent({kind: i18nOption, value: '_language', content: 'Use Language Default', selected: !selected && !useBible});
 
         // Grouped by language, in the order the API lists them
         modules.forEach(function(module) {
@@ -564,12 +564,13 @@ module.exports = kind({
         var select = this.$.StrongsDictionary;
 
         if(select && select.hasNode()) {
-            select.set('value', this.app.strongsUseBible() ? '_bible' : (this.app.getStrongsDictionary() || '0'));
+            select.set('value', this.app.strongsUseBible() ? '_bible' : (this.app.getStrongsDictionary() || '_language'));
         }
     },
     handleStrongsDictionaryChange: function(inSender, inEvent) {
         var value = this.$.StrongsDictionary.get('value');
-        this.set('strongsDictionary', value && value != '0' ? value : null);
+        // Saved as-is, never null, as null means 'not chosen' and falls back to the admin default
+        this.set('strongsDictionary', value || '_language');
     },
     close: function() {
         this.app.set('settingsShowing', false);

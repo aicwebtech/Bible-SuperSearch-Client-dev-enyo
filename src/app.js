@@ -334,6 +334,11 @@ var App = Application.kind({
         this.configs.crossReferenceEnable = this._isTrue(this.configs.crossReferenceEnable);
         this.configs.crossReferenceShowDefault = this.normalizeCrossReferencesShow(this.configs.crossReferenceShowDefault);
         this.configs.crossReferenceFormatDefault = this.normalizeCrossReferenceFormat(this.configs.crossReferenceFormatDefault);
+
+        // Empty / falsy values (some hosts serialize them as strings) fall back to the default
+        var strongsDictionaryDefault = this.configs.strongsDictionaryDefault;
+        this.configs.strongsDictionaryDefault = !strongsDictionaryDefault || strongsDictionaryDefault == '0' || strongsDictionaryDefault == 'false'
+            ? '_bible' : String(strongsDictionaryDefault);
         this.configs.crossReferenceLinkIncludeParent = this._isTrue(this.configs.crossReferenceLinkIncludeParent);
         this.configs.crossReferenceLinkNewTab = this._isTrue(this.configs.crossReferenceLinkNewTab);
         this.configs.contextLinksAsButtons = this._isTrue(this.configs.contextLinksAsButtons);
@@ -633,11 +638,17 @@ var App = Application.kind({
 
         return dictionaries;
     },
+    // The user's Strong's dictionary setting: '_bible', '_language' or a dictionary module.
+    // Falls back to the admin default (strongsDictionaryDefault) until the user picks one.
+    _getStrongsDictionarySetting: function() {
+        var setting = this.UserConfig.get('strongs_dictionary');
+        return setting ? setting : this.configs.strongsDictionaryDefault;
+    },
     // The user's Strong's dictionary, or null to use the language / global default.
     // A saved dictionary the API no longer offers is ignored, as the API rejects it.
-    // Also null when 'Bible Default' is selected, as '_bible' is not a dictionary module.
+    // Also null for '_bible' and '_language', as they are not dictionary modules.
     getStrongsDictionary: function() {
-        var dictionary = this.UserConfig.get('strongs_dictionary');
+        var dictionary = this._getStrongsDictionarySetting();
 
         if(!dictionary || !this.strongsModernEnabled()) {
             return null;
@@ -650,7 +661,7 @@ var App = Application.kind({
     strongsUseBible: function() {
         return this.strongsModernEnabled() &&
             Object.keys(this.getStrongsDictionaries()).length > 0 &&
-            this.UserConfig.get('strongs_dictionary') === '_bible';
+            this._getStrongsDictionarySetting() === '_bible';
     },
     _validateStatics: function(statics) {
         var strings = ['name', 'version', 'environment'];
