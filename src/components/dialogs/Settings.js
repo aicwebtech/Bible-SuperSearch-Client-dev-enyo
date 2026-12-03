@@ -41,10 +41,11 @@ module.exports = kind({
     ],
 
     bodyComponents: [
-        {name: 'LanguageSelectorBlock', components: [
+        {name: 'LanguageSelectorBlock', classes: 'bss_center', components: [
             {kind: i18n, tag: 'span', content: 'Language'},
             {tag: 'br'},
-            {name: 'Language', kind: LanguageSelector, style: 'width:250px'},
+            // inline-block: some WP themes (ie Enfold) make selects display:block, which text-align:center doesn't center
+            {name: 'Language', kind: LanguageSelector, style: 'width:250px; display:inline-block'},
         ]},
         {tag: 'br'},
         {
@@ -184,12 +185,12 @@ module.exports = kind({
                 {tag: 'span', content: '"'}
             ]
         },
-        {name: 'StrongsDictionaryBlock', showing: false, classes: 'bss_strongs_dictionary', components: [
+        {name: 'StrongsDictionaryBlock', showing: false, classes: 'bss_strongs_dictionary bss_center', components: [
             // Wrapping label gives the select its accessible name
             {tag: 'label', components: [
                 {kind: i18n, tag: 'span', content: 'Strong\'s Dictionary'},
                 {tag: 'br'},
-                {name: 'StrongsDictionary', kind: Select, autoTranslate: false, onchange: 'handleStrongsDictionaryChange', style: 'width:250px'}
+                {name: 'StrongsDictionary', kind: Select, autoTranslate: false, onchange: 'handleStrongsDictionaryChange', style: 'width:250px; display:inline-block'}
             ]}
         ]},
         {tag: 'br'},
