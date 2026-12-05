@@ -28,6 +28,7 @@ var defaultConfig = {
     'baseShareUrl': null,                               // Base URL for the page, used for sharing links.  The route is appended after the URL's '#' (added, and anything already past it dropped, as needed) or after a trailing '?q=' parameter.  (Default is current URL of the page.)
     'hoverDelayThreshold': 500,
     'strongsDialogSearchLink': false,
+    'strongsDictionaryDefault': '_bible',              // Default user setting for the Strong's dictionary: '_bible' (Bible default), '_language' (language default), or a dictionary module
     'limitSearchManual': false,
     'legacyManual': false,
     'strongsOpenClick': 'mobile',

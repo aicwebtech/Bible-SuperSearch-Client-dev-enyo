@@ -453,7 +453,7 @@ var biblesupersearch_config_options = {
     // When false (default), they open in the same window.
     'crossReferenceLinkNewTab': false,
 
-    // Cache breaking on API calls (BSS-271)
+    // Cache breaking on API calls
     // When true, a random parameter is appended to API GET requests to force a fresh fetch (bypasses browser/proxy cache).
     // When false (default), responses may be cached, improving performance for repeated identical requests.
     // Note: the random verse widget always breaks cache regardless of this setting.
@@ -508,6 +508,14 @@ var biblesupersearch_config_options = {
 
     // When clicking the Strongs # opens the dialog, should we show a button to access the original search by Strongs # link?
     'strongsDialogSearchLink': false,
+
+    // Default user setting for the Strong's dictionary, used until the user picks one in Settings.
+    // Only applies when the API offers modern Strong's dictionaries.
+    // Options:
+    //  '_bible':    Use Bible Default - the dictionary for the Bible being read (default)
+    //  '_language': Use Language Default - the dictionary for the current interface language
+    //  A dictionary module, as listed in the API's Strong's volumes.  A module the API doesn't offer falls back to the language default.
+    'strongsDictionaryDefault': '_bible',
 
     'historyLimit': 50, // Maximum number of history items.
 
