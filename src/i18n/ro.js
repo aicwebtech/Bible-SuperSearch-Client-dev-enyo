@@ -195,8 +195,8 @@ module.exports = {
     'Supported Bibles Only': 'Doar Biblii Acceptate',  // 5.3
     
     'strongs_numbers_description': 'Numerele de concordanță ale lui Strong indică cuvintele ebraice sau grecești subiacente.',  // 5.3
-    'italics_description': 'Cuvintele lui Hristos în roșu.',    // 5.3
-    'red_letter_description': 'Words of Christ in Red.', // 5.3
+    'italics_description': 'Textul cursiv indică cuvintele adăugate la traducere care nu existau în limba originală.',    // 5.3
+    'red_letter_description': 'Cuvintele lui Cristos cu litere roșii.', // 5.3
     'highlight_description': 'Evidențierea (aldine) a cuvintelor cheie în căutări.',  // 5.3
 
     // Verse Cherry-picking
