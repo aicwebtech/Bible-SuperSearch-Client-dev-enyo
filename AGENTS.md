@@ -7,7 +7,7 @@ communicates with the Bible SuperSearch API (default: `https://api.biblesupersea
 and look up Bible passages. The same codebase powers a standalone Universal Client and a WordPress
 Plugin integration.
 
-Current version: **6.2.0**
+Current version: see `applicationVersion` in `src/app.js` (the source of truth; do not repeat the number here).
 
 ## Technology Stack
 
