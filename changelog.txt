@@ -1,5 +1,26 @@
 Bible SuperSearch Universal Client Changelog
 
+= 6.3.0
+* UPGRADE NOTE: Books not found in any of the selected Bibles are now hidden from the book lists and reference autocomplete.  To always show all books, set hideUnavailableBooks to false.
+* UPGRADE NOTE: Limiting parallel Bibles by screen width now requires parallelBibleLimitByWidthEnable to be set to true.  parallelBibleStartSuperceedsDefaultBibles now requires this as well.
+* UPGRADE NOTE: Links on verses and passages (Copy, Share, Context, etc.) now display as icon buttons.  To keep the text links, set contextLinksAsButtons to false.
+* Added cross references, with user settings for display and format (requires API support; disabled by default, set crossReferenceEnable to true)
+* Added Strong's dictionary selection to settings, with config for the default dictionary (requires API support)
+* Added Verse List, for collecting verses while browsing and searching
+* Added optional Gospel button, showing Gospel verses or linking to another page
+* Added configs for search engine friendly share links, landing page query and page title
+* API responses can now be cached by the browser.  Set disableCache to true to prevent this.
+* Added keyboard access to formatting and dialog buttons
+* Added request field to the Custom User Friendly 2 (Book Selector) form
+* Fixed references not working when typed with long dashes, or with book names containing hyphens
+* Fixed book names being treated as keyword searches in some cases
+* Fixed arrow keys changing the chapter while typing in a form field
+* Fixed current chapter link in navigation buttons showing the wrong book
+* Fixed context links scrolling to top of the page instead of the Bible text
+* Fixed duplicate headers in Verse as Passage display when using a single Bible
+* Fixed style conflicts with some WordPress themes
+* Fixed some security issues, including possible script injection (XSS)
+
 = 6.2.0
 * Added links and controls for playback of Audio Bibles
 * Misc bug fixes

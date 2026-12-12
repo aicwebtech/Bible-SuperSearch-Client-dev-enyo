@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Bible SuperSearch UI is a web-based Bible search engine client (version **6.2.0**) built with **Enyo.js v2.7**. The UI talks to the Bible SuperSearch API (default: `https://api.biblesupersearch.com`) and powers both a Universal Client and a WordPress Plugin.
+Bible SuperSearch UI is a web-based Bible search engine client built with **Enyo.js v2.7**. The UI talks to the Bible SuperSearch API (default: `https://api.biblesupersearch.com`) and powers both a Universal Client and a WordPress Plugin. The current version is `applicationVersion` in `src/app.js` (the source of truth; do not repeat the number here).
 
 ## Build & Setup
 
